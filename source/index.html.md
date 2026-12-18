@@ -388,7 +388,7 @@ that do not return this - or conversely, if you do not require the user's name, 
 for speed and cost, then you shouldn't use a provider that are costly, but return superflous data.
 
 If you do not specify the providers you wish to use, then the order will default to;
-Cache, Google, Microsoft, Gravatar, Adobe, GitHub, Teams, GitLab, Libavatar, MailRU, QQ, Naver, Trello, GoWish, IMVU, Notion, Rakuten, Asics, then Sleeper.
+Cache, Microsoft, MailRU, QQ, Naver, Google, Adobe, Gravatar, Teams, Trello, GitHub, Libavatar, Sleeper, Asics, IMVU, GoWish, then GitLab. Providers that only cover specific email domains (Microsoft, MailRU, QQ and Naver) come first because they are skipped instantly for other addresses; the rest are ordered by how often they find a match.
 
 Costs accumulate over providers, and they are called in order. Once a match is found then the API
 will return. You should prioritize the providers based on your business use case.
