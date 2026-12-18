@@ -229,12 +229,6 @@ There are additional JSON elements that you can pass to the API that enable adva
 If the element `AllowDefaultProfilePictures` is included in the JSON payload and set to TRUE, then providers will not
 ignore placeholder profile pictures. This can be useful if AvatarAPI is being used to validate email addresses.
 
-### LinkedIn Rate Limiting
-
-If the elements `overrideAccount` and `overridePassword` are included in the JSON payload then these credentials will be
-used to query the LinkedIn provider, and rate limiting will not be applied to the request. We would recommend that
-you contact us to discuss the setup of this feature, before use.
-
 ## Get Credits
 
 To get your current credit balance, make a HTTP POST request to `https://www.avatarapi.com/v2/credits.aspx` with
@@ -420,7 +414,6 @@ Teams | 2 | Image, Name | Microsoft Teams users.
 Gravatar | 1 | Image, Name | Gravatar / WordPress profiles.
 Libavatar | 1 | Image | Libravatar federated avatars.
 Adobe | 1 | Image | Adobe accounts.
-LinkedIn | 10 | Image, Name, Address | LinkedIn profiles.
 Zoho | 1 | Image | Zoho accounts.
 GitHub | 1 | Image, Name | GitHub users with a public email address.
 GitLab | 1 | Image, Name | GitLab.com users with a public email address.
@@ -499,101 +492,6 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
         }
     ]
 }
-```
-
-> LinkedIn
-
-```json
-{
-    "resultTemplate": "ExactMatch",
-    "bound": true,
-    "bindUrl": "https://login.live.com/accountbind.srf?provider=linkedin.com&redirect_uri=https://loki.delve.office.com/linkedInAuthRedirect.aspx&client_id=000000004C1E916B&dualbind=1&mkt=EN-US&external_app=Owa&dualbindmobile=True",
-    "persons": [
-        {
-            "id": "urn:li:person:RandomID123456789",
-            "displayName": "JOHN DOE",
-            "firstName": "JOHN",
-            "lastName": "DOE",
-            "phoneNumbers": [],
-            "headline": "Senior Education Consultant at Generic College",
-            "companyName": "Generic College",
-            "location": "Random City, Random State, United States",
-            "photoUrl": "https://media.licdn.com/dms/image/C4E03AQEaByYCSkSXuA/profile-displayphoto-shrink_400_400/0/1651340361465?e=1695646800&v=beta&t=R2eHGHp5TDPC7DIfY1L2rPxWAqQ42p7Md8k2AbuUO3M",
-            "linkedInUrl": "https://linkedin.com/in/john-doe-123456789",
-            "reportProfileUrl": "https://linkedin.com/in/john-doe-123456789/report",
-            "connectionCount": 22,
-            "isConnectionCountObfuscated": false,
-            "connectionDegree": "Out_of_Network",
-            "connectionStatus": "NotConnected",
-            "locale": {
-                "country": "us",
-                "language": "en"
-            },
-            "schools": {
-                "educationsCount": 0,
-                "educationHistory": []
-            },
-            "positions": {
-                "positionsCount": 1,
-                "positionHistory": [
-                    {
-                        "title": "Senior Education Consultant",
-                        "startEndDate": {
-                            "start": {},
-                            "end": {}
-                        },
-                        "company": {
-                            "companyName": "Generic College",
-                            "companyLogo": "https://media.licdn.com/dms/image/C560BAQEamcxSpBiiqQ/company-logo_400_400/0/1657471677364?e=1695646800&v=beta&t=9N0sW8lobduAolA9mnFpY1CQqJx6J1eAadWxPJcWDyI",
-                            "linkedInUrl": "https://www.linkedin.com/organization/generic-college"
-                        },
-                        "companyName": "Generic College",
-                        "companyLogo": "https://media.licdn.com/dms/image/C560BAQEamcxSpBiiqQ/company-logo_400_400/0/1657471677364?e=1695646800&v=beta&t=9N0sW8lobduAolA9mnFpY1CQqJx6J1eAadWxPJcWDyI",
-                        "linkedInUrl": "https://www.linkedin.com/organization/generic-college"
-                    }
-                ]
-            },
-            "skillEndorsements": {
-                "skillEndorsementsCount": 0,
-                "skillEndorsements": []
-            },
-            "newsMentions": {
-                "newsMentionCount": 0,
-                "newsMentions": []
-            },
-            "userGeneratedContents": {
-                "userGeneratedContentCount": 2,
-                "userGeneratedContents": [
-                    {
-                        "description": "",
-                        "url": "https://www.linkedin.com/feed/update/urn:li:share:randomShareID1",
-                        "createdOn": {
-                            "month": 10,
-                            "year": 2022,
-                            "day": 18
-                        },
-                        "thumbnails": [],
-                        "mediaCategory": "NONE"
-                    },
-                    {
-                        "description": "",
-                        "url": "https://www.linkedin.com/feed/update/urn:li:share:randomShareID2",
-                        "createdOn": {
-                            "month": 9,
-                            "year": 2022,
-                            "day": 5
-                        },
-                        "thumbnails": [],
-                        "mediaCategory": "NONE"
-                    }
-                ]
-            },
-            "isPublic": false
-        }
-    ],
-    "joinNowUrl": "https://www.linkedin.com/start/join"
-}
-
 ```
 
 > Zoho
