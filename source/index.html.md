@@ -394,7 +394,7 @@ that do not return this - or conversely, if you do not require the user's name, 
 for speed and cost, then you shouldn't use a provider that are costly, but return superflous data.
 
 If you do not specify the providers you wish to use, then the order will default to;
-Cache,Google,Microsoft,Gravatar,Skype,Flickr, then Adobe.
+Cache, Google, Microsoft, Gravatar, Adobe, GitHub, Teams, GitLab, Libavatar, MailRU, QQ, Naver, Trello, GoWish, IMVU, Notion, Rakuten, Asics, then Sleeper.
 
 Costs accumulate over providers, and they are called in order. Once a match is found then the API
 will return. You should prioritize the providers based on your business use case.
@@ -409,7 +409,37 @@ of this Raw data.
 
 On the right hand side, is some examples of Raw Data that you can expect from various providers:
 
-Google & Microsoft do not return additional Raw Data.
+The table below summarises each provider. Cost is in credits, and is only charged when the provider returns a result. The live list, including costs, is always available from the [Get All Providers](#get-all-providers) endpoint.
+
+Provider | Cost | Returns | Coverage
+--------- | ---- | ------- | --------
+Cache | 0 | Image, Name, Address | Previously found profiles. Fast and free; may be out of date.
+Google | 1 | Image, Name | Google accounts (Gmail and Google Workspace).
+Microsoft | 1 | Image | Only @outlook, @hotmail, @live and @msn addresses.
+Teams | 2 | Image, Name | Microsoft Teams users.
+Gravatar | 1 | Image, Name | Gravatar / WordPress profiles.
+Libavatar | 1 | Image | Libravatar federated avatars.
+Adobe | 1 | Image | Adobe accounts.
+LinkedIn | 10 | Image, Name, Address | LinkedIn profiles.
+Zoho | 1 | Image | Zoho accounts.
+GitHub | 1 | Image, Name | GitHub users with a public email address.
+GitLab | 1 | Image, Name | GitLab.com users with a public email address.
+MailRU | 1 | Image | Only @mail.ru, @inbox.ru, @list.ru, @bk.ru, @internet.ru, @xmail.ru, @vk.com and @vk.ru addresses.
+QQ | 1 | Image, Name | Only numeric @qq.com addresses (the QQ number).
+Naver | 1 | Image, Name | Only @naver.com addresses. Name is the Naver nickname.
+Trello | 1 | Image, Name | Trello members.
+GoWish | 1 | Image, Name | GoWish wishlist profiles.
+IMVU | 1 | Image, Name | IMVU users.
+Notion | 3 | Image, Name | Notion users.
+Asics | 1 | Image, Name | ASICS Runkeeper users.
+Sleeper | 1 | Image, Name | Sleeper fantasy sports users.
+BeatStars | 10 | Image, Name | BeatStars users.
+FavIcon | 1 | Image | The website icon of the email's domain. Useful for business addresses.
+PersonDB | 2 | Name, Address | Name, city and country from AvatarAPI's own people database.
+Whois | 2 | Name, Address | Domain registrant records that list the email address.
+Virk.dk | 1 | Name, Address | Danish company register (CVR) entries that list the email address.
+
+Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return additional Raw Data.
 
 > Adobe
 
@@ -439,29 +469,6 @@ Google & Microsoft do not return additional Raw Data.
     }
 ]
 
-```
-
-> Flickr
-
-```php
-<?xml version="1.0" encoding="utf-8" ?>
-<rsp stat="ok">
- <person id="12345678@N04" nsid="12345678@N04" ispro="0" is_deleted="0" iconserver="2257" iconfarm="3" path_alias="random_alias" has_stats="0" has_adfree="0" has_free_standard_shipping="0" has_free_educational_resources="0">
-  <username>Dr. Random</username>
-  <realname>Random Name</realname>
-  <location />
-  <timezone label="Random City, Random State" offset="+00:00" timezone_id="Europe/London" timezone="57" />
-  <description>Random Description</description>
-  <photosurl>https://www.flickr.com/photos/random_alias/</photosurl>
-  <profileurl>https://www.flickr.com/people/random_alias/</profileurl>
-  <mobileurl>https://m.flickr.com/photostream.gne?id=12345678</mobileurl>
-  <photos>
-   <firstdatetaken>2000-01-01 00:00:00</firstdatetaken>
-   <firstdate>946684800</firstdate>
-   <count>10</count>
-  </photos>
- </person>
-</rsp>
 ```
 
 > Gravatar
@@ -589,28 +596,6 @@ Google & Microsoft do not return additional Raw Data.
 
 ```
 
-> Skype
-
-```json
-{
-    "requestId": "568521",
-    "results": [
-        {
-            "nodeProfileData": {
-                "skypeId": "live:.cid.randomid123456",
-                "skypeHandle": "live:.cid.randomid123456",
-                "name": "John Doe",
-                "avatarUrl": "https://api.skype.com/users/live:.cid.randomid123456/profile/avatar",
-                "countryCode": "",
-                "contactType": "Skype4Consumer",
-                "avatarImageUrl": "https://avatar.skype.com/v1/avatars/live:.cid.randomid123456/public?size=l"
-            }
-        }
-    ]
-}
-
-```
-
 > Zoho
 
 ```json
@@ -711,27 +696,220 @@ Google & Microsoft do not return additional Raw Data.
 
 ```
 
-> Yandex
+> GitLab
+
+```json
+[
+  {
+    "id": 1234567,
+    "username": "janedoe",
+    "public_email": "jane.doe@example.com",
+    "name": "Jane Doe",
+    "state": "active",
+    "locked": false,
+    "avatar_url": "https://secure.gravatar.com/avatar/0123456789abcdef0123456789abcdef?s=80&d=identicon",
+    "web_url": "https://gitlab.com/janedoe"
+  }
+]
+```
+
+> Naver
 
 ```json
 {
-  "success": true,
-  "verified": false,
-  "owner": {
-    "uid": "30760636",
-    "login": "KoshkA5568",
-    "name": "KoshkA5568",
-    "avatarHash": "20706/enc-1161bf8603d2abebbac88c75762535ac98eee9008467e0d4eb455d6405be2647",
-    "havePlus": null
-  },
-  "visibility": "public",
-  "counts": {
-    "likedArtists": 0,
-    "likedAlbums": 0
-  },
-  "hasTracks": true
+  "blogId": "janedoe",
+  "blogName": "Jane's blog",
+  "displayNickName": "Jane(janedoe)",
+  "nickName": "Jane",
+  "officialBlog": false,
+  "powerBlog": false,
+  "dayVisitorCount": 0,
+  "subscriberCount": 15,
+  "totalVisitorCount": 542,
+  "profileImagePath": "https://blogpfthumb-phinf.pstatic.net/MjAyNDEwMzBfMjAz/MDAxNzMwMjQ5MDYx.example.JPEG/profileImage.jpg",
+  "naverId": "janedoe"
 }
+```
 
+> Trello
+
+```json
+[
+  {
+    "id": "5f0c1a2b3c4d5e6f7a8b9c0d",
+    "avatarHash": "0123456789abcdef0123456789abcdef",
+    "avatarUrl": "https://trello-members.s3.amazonaws.com/5f0c1a2b3c4d5e6f7a8b9c0d/0123456789abcdef0123456789abcdef",
+    "fullName": "Jane Doe",
+    "initials": "JD",
+    "username": "janedoe12345",
+    "confirmed": true,
+    "dateLastActive": "2025-02-27T16:02:11.035Z",
+    "memberType": "normal"
+  }
+]
+```
+
+> GoWish
+
+```json
+{
+  "id": "aBcDeFgHiJkLmNoP",
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "profileImage": "https://img.gowish.com/gowish-prod-storage/files/00/11/22/33/example.jpeg",
+  "friendship": null,
+  "__typename": "PublicProfile"
+}
+```
+
+> IMVU
+
+```json
+{
+  "created": "2025-03-21T15:51:52Z",
+  "gender": "f",
+  "display_name": "Jane D",
+  "age": 30,
+  "country": "GB",
+  "avatar_image": "https://api.imvu.com/image_avatar/user-123456789_abcdef12",
+  "avatar_portrait_image": "https://api.imvu.com/image_avatar/user-123456789_abcdef12?view=dressup_front_heads",
+  "is_vip": false,
+  "username": "JaneDoe",
+  "tagline": "Hello",
+  "thumbnail_url": "https://webasset-akm.imvu.com/resized_image/duserimages/s300x300/example.jpg",
+  "online": false
+}
+```
+
+> Notion
+
+```json
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "version": 5,
+  "email": "jane.doe@example.com",
+  "profile_photo": "https://s3-us-west-2.amazonaws.com/public.notion-static.com/example/photo.jpg",
+  "onboarding_completed": true,
+  "name": "Jane Doe"
+}
+```
+
+> Asics
+
+```json
+{
+  "users": [
+    {
+      "id": 12345678,
+      "displayName": "Jane Doe",
+      "avatarUrl": "https://profile-pic.runkeeper.com/example_lrg.jpg",
+      "creationDate": 1744466452008,
+      "profilePrivacy": "public",
+      "publicTotalActivities": 12,
+      "totalDistance": 84.2,
+      "distanceUnits": "km"
+    }
+  ],
+  "resultCode": 0
+}
+```
+
+> Sleeper
+
+```json
+{
+  "real_name": null,
+  "user_id": "1234567890123456789",
+  "avatar": "0123456789abcdef0123456789abcdef",
+  "display_name": "janedoe",
+  "has_email": true,
+  "has_password": true,
+  "has_phone": false,
+  "masked_email": "j*****e@example.com",
+  "masked_phone": null
+}
+```
+
+> BeatStars
+
+```json
+{
+  "email": "jane.doe@example.com",
+  "username": "janedoe",
+  "artwork": {
+    "url": "https://content.beatstars.com/users/prod/1234567/image/example.jpg",
+    "__typename": "Image"
+  },
+  "__typename": "ProfileDetails"
+}
+```
+
+> Whois
+
+```json
+{
+  "total_Result": 1,
+  "total_Pages": 1,
+  "current_Page": 1,
+  "whois_domains_historical": [
+    {
+      "num": 1,
+      "status": true,
+      "domain_name": "example.com",
+      "create_date": "2000-08-27",
+      "expiry_date": "2027-08-27",
+      "domain_registrar": {
+        "iana_id": "472",
+        "registrar_name": "Example Registrar Inc"
+      },
+      "registrant_contact": {
+        "name": "Jane Doe",
+        "city": "Dublin",
+        "state": "Dublin",
+        "zip_code": "D02 XY45",
+        "country_name": "Ireland",
+        "country_code": "IE",
+        "email_address": "jane.doe@example.com",
+        "phone": "+35312345678"
+      }
+    }
+  ]
+}
+```
+
+> Virk.dk
+
+```json
+{
+  "cvrNummer": 12345678,
+  "navne": [
+    {
+      "navn": "Jane Doe Consulting",
+      "periode": {
+        "gyldigFra": "2014-07-01",
+        "gyldigTil": null
+      }
+    }
+  ],
+  "beliggenhedsadresse": [
+    {
+      "landekode": "DK",
+      "vejnavn": "Eksempelvej",
+      "husnummerFra": 20,
+      "postnummer": 2500,
+      "postdistrikt": "Valby",
+      "kommune": {
+        "kommuneKode": 101,
+        "kommuneNavn": "KØBENHAVN"
+      }
+    }
+  ],
+  "elektroniskPost": [
+    {
+      "kontaktoplysning": "jane.doe@example.com"
+    }
+  ]
+}
 ```
 
 ### HTTP Request
