@@ -390,8 +390,14 @@ for speed and cost, then you shouldn't use a provider that are costly, but retur
 If you do not specify the providers you wish to use, then the order will default to;
 Cache, Microsoft, MailRU, QQ, Naver, Google, Adobe, Gravatar, Teams, Trello, GitHub, Libavatar, Sleeper, Asics, IMVU, GoWish, then GitLab. Providers that only cover specific email domains (Microsoft, MailRU, QQ and Naver) come first because they are skipped instantly for other addresses; the rest are ordered by how often they find a match.
 
-Costs accumulate over providers, and they are called in order. Once a match is found then the API
-will return. You should prioritize the providers based on your business use case.
+Providers are called in order, and the API returns as soon as one of them finds a match. You are only charged
+the cost of the provider that found the match: providers that find nothing cost nothing, and results served
+from Cache are free. If no provider finds a match, the request is free. (The one exception: with
+`AllowDefaultProfilePictures` set, a placeholder picture counts as a match and costs 1 credit.) Each provider
+is given up to 5 seconds before the API moves on to the next.
+
+The order therefore decides which provider answers, and so the price, the data returned and how quickly
+you get it. Put the providers that matter most for your use case first.
 
 ## Provider Raw Data
 
