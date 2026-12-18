@@ -416,31 +416,31 @@ Provider | Cost | Returns | Coverage
 Cache | 0 | Image, Name, Address | Previously found profiles. Fast and free; may be out of date.
 Google | 1 | Image, Name | Google accounts (Gmail and Google Workspace).
 Microsoft | 1 | Image | Only @outlook, @hotmail, @live and @msn addresses.
-Teams | 2 | Image, Name | Microsoft Teams users.
-Gravatar | 1 | Image, Name | Gravatar / WordPress profiles.
+[Teams](#raw-data-teams) | 2 | Image, Name | Microsoft Teams users.
+[Gravatar](#raw-data-gravatar) | 1 | Image, Name | Gravatar / WordPress profiles.
 Libavatar | 1 | Image | Libravatar federated avatars.
-Adobe | 1 | Image | Adobe accounts.
-Zoho | 1 | Image | Zoho accounts.
-GitHub | 1 | Image, Name | GitHub users with a public email address.
-GitLab | 1 | Image, Name | GitLab.com users with a public email address.
+[Adobe](#raw-data-adobe) | 1 | Image | Adobe accounts.
+[Zoho](#raw-data-zoho) | 1 | Image | Zoho accounts.
+[GitHub](#raw-data-github) | 1 | Image, Name | GitHub users with a public email address.
+[GitLab](#raw-data-gitlab) | 1 | Image, Name | GitLab.com users with a public email address.
 MailRU | 1 | Image | Only @mail.ru, @inbox.ru, @list.ru, @bk.ru, @internet.ru, @xmail.ru, @vk.com and @vk.ru addresses.
 QQ | 1 | Image, Name | Only numeric @qq.com addresses (the QQ number).
-Naver | 1 | Image, Name | Only @naver.com addresses. Name is the Naver nickname.
-Trello | 1 | Image, Name | Trello members.
-GoWish | 1 | Image, Name | GoWish wishlist profiles.
-IMVU | 1 | Image, Name | IMVU users.
-Notion | 3 | Image, Name | Notion users.
-Asics | 1 | Image, Name | ASICS Runkeeper users.
-Sleeper | 1 | Image, Name | Sleeper fantasy sports users.
-BeatStars | 10 | Image, Name | BeatStars users.
+[Naver](#raw-data-naver) | 1 | Image, Name | Only @naver.com addresses. Name is the Naver nickname.
+[Trello](#raw-data-trello) | 1 | Image, Name | Trello members.
+[GoWish](#raw-data-gowish) | 1 | Image, Name | GoWish wishlist profiles.
+[IMVU](#raw-data-imvu) | 1 | Image, Name | IMVU users.
+[Notion](#raw-data-notion) | 3 | Image, Name | Notion users.
+[Asics](#raw-data-asics) | 1 | Image, Name | ASICS Runkeeper users.
+[Sleeper](#raw-data-sleeper) | 1 | Image, Name | Sleeper fantasy sports users.
+[BeatStars](#raw-data-beatstars) | 10 | Image, Name | BeatStars users.
 FavIcon | 1 | Image | The website icon of the email's domain. Useful for business addresses.
 PersonDB | 2 | Name, Address | Name, city and country from AvatarAPI's own people database.
-Whois | 2 | Name, Address | Domain registrant records that list the email address.
-Virk.dk | 1 | Name, Address | Danish company register (CVR) entries that list the email address.
+[Whois](#raw-data-whois) | 2 | Name, Address | Domain registrant records that list the email address.
+[Virk.dk](#raw-data-virk-dk) | 1 | Name, Address | Danish company register (CVR) entries that list the email address.
 
 Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return additional Raw Data.
 
-> Adobe
+> <a id="raw-data-adobe" style="display:block;position:relative;top:-60px;visibility:hidden"></a>Adobe
 
 ```json
 [
@@ -470,7 +470,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 
 ```
 
-> Gravatar
+> <a id="raw-data-gravatar" style="display:block;position:relative;top:-60px;visibility:hidden"></a>Gravatar
 
 ```json
 {
@@ -500,7 +500,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 }
 ```
 
-> Zoho
+> <a id="raw-data-zoho" style="display:block;position:relative;top:-60px;visibility:hidden"></a>Zoho
 
 ```json
 {
@@ -535,7 +535,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 
 ```
 
-> GitHub
+> <a id="raw-data-github" style="display:block;position:relative;top:-60px;visibility:hidden"></a>GitHub
 
 ```json
 {
@@ -568,7 +568,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 
 ```
 
-> Teams
+> <a id="raw-data-teams" style="display:block;position:relative;top:-60px;visibility:hidden"></a>Teams
 
 ```json
 {
@@ -600,7 +600,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 
 ```
 
-> GitLab
+> <a id="raw-data-gitlab" style="display:block;position:relative;top:-60px;visibility:hidden"></a>GitLab
 
 ```json
 [
@@ -617,7 +617,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 ]
 ```
 
-> Naver
+> <a id="raw-data-naver" style="display:block;position:relative;top:-60px;visibility:hidden"></a>Naver
 
 ```json
 {
@@ -635,7 +635,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 }
 ```
 
-> Trello
+> <a id="raw-data-trello" style="display:block;position:relative;top:-60px;visibility:hidden"></a>Trello
 
 ```json
 [
@@ -653,7 +653,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 ]
 ```
 
-> GoWish
+> <a id="raw-data-gowish" style="display:block;position:relative;top:-60px;visibility:hidden"></a>GoWish
 
 ```json
 {
@@ -666,7 +666,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 }
 ```
 
-> IMVU
+> <a id="raw-data-imvu" style="display:block;position:relative;top:-60px;visibility:hidden"></a>IMVU
 
 ```json
 {
@@ -685,7 +685,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 }
 ```
 
-> Notion
+> <a id="raw-data-notion" style="display:block;position:relative;top:-60px;visibility:hidden"></a>Notion
 
 ```json
 {
@@ -698,7 +698,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 }
 ```
 
-> Asics
+> <a id="raw-data-asics" style="display:block;position:relative;top:-60px;visibility:hidden"></a>Asics
 
 ```json
 {
@@ -718,7 +718,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 }
 ```
 
-> Sleeper
+> <a id="raw-data-sleeper" style="display:block;position:relative;top:-60px;visibility:hidden"></a>Sleeper
 
 ```json
 {
@@ -734,7 +734,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 }
 ```
 
-> BeatStars
+> <a id="raw-data-beatstars" style="display:block;position:relative;top:-60px;visibility:hidden"></a>BeatStars
 
 ```json
 {
@@ -748,7 +748,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 }
 ```
 
-> Whois
+> <a id="raw-data-whois" style="display:block;position:relative;top:-60px;visibility:hidden"></a>Whois
 
 ```json
 {
@@ -781,7 +781,7 @@ Google, Microsoft, Libavatar, MailRU, QQ, FavIcon and PersonDB do not return add
 }
 ```
 
-> Virk.dk
+> <a id="raw-data-virk-dk" style="display:block;position:relative;top:-60px;visibility:hidden"></a>Virk.dk
 
 ```json
 {
